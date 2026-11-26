@@ -4,7 +4,7 @@ import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import { products as artisanProducts } from "@/data/products";
 import ListaAfiliados from "@/components/ListaAfiliados";
-import { afiliadosCategorias, afiliadosPreciosAl, afiliadosProductos, biberonesProductos, cochecitosProductos, cunasProductos } from "@/data/afiliados";
+import { afiliadosCategorias, afiliadosPreciosAl, afiliadosProductos, biberonesProductos, camarasProductos, cochecitosProductos, cunasProductos } from "@/data/afiliados";
 
 interface TiendaCategory {
   id: string;
@@ -22,6 +22,7 @@ const allCategories: TiendaCategory[] = [
   { id: "cunas", label: "Cunas", emoji: "🛏️" },
   { id: "cochecitos", label: "Cochecitos", emoji: "🚼" },
   { id: "biberones", label: "Biberones", emoji: "🥛" },
+  { id: "camaras", label: "Cámaras para bebé", emoji: "📹" },
 ];
 
 export default function TiendaPage() {
@@ -212,6 +213,14 @@ export default function TiendaPage() {
                     preciosAl={afiliadosPreciosAl}
                     titulo="Biberones para cada toma"
                     bajada="Tres opciones, anticólicas y de boca ancha, de marcas conocidas, con el precio de hoy. Envío y garantía de Mercado Libre."
+                  />
+                ) : cat.id === "camaras" ? (
+                  <ListaAfiliados
+                    productos={camarasProductos}
+                    categorias={[{ id: "camaras", label: "Cámaras para bebé", emoji: "" }]}
+                    preciosAl={afiliadosPreciosAl}
+                    titulo="Cámaras para cuidar a tu bebé"
+                    bajada="Baby calls con cámara, visión nocturna y audio bidireccional para mirarlo desde otra habitación, con el precio de hoy. Envío y garantía de Mercado Libre."
                   />
                 ) : (
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">

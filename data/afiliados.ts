@@ -75,3 +75,11 @@ export const biberonesProductos: AfiliadoProducto[] = [
   { id: "bib-drbrown", brand: "Dr. Brown's", category: "biberones", name: "Biberón anticólicos Dr. Brown's 120 ml", price: 39999, oldPrice: 49999, image: mlO("859447-MLA115629156301_082026"), href: "https://meli.la/2CsyEih" },
   { id: "bib-babelito", brand: "Babelito", category: "biberones", name: "Mamadera boca ancha Babelito 0 a 6 meses, azul animales", price: 22805, oldPrice: 26830, image: mlO("649874-MLA110860409724_052026"), href: "https://meli.la/2ds9fSj" },
 ];
+
+// Cámaras de seguridad para bebé (precios verificados el mismo día que `afiliadosPreciosAl`)
+export const camarasProductos: AfiliadoProducto[] = [
+  { id: "cam-gadnic-pantalla", brand: "Gadnic", category: "camaras", name: "Baby call Gadnic con pantalla, visión nocturna y audio bidireccional", price: 98246, oldPrice: 109999, image: mlO("601882-MLA116619404430_092026"), href: "https://meli.la/1r5sgZA" },
+  { id: "cam-gadnic-lcd", brand: "Gadnic", category: "camaras", name: "Baby monitor Gadnic pantalla LCD 4,3\", visión nocturna, audio 2 vías y temperatura", price: 207107, oldPrice: 484899, image: mlO("963402-MLA99536300998_122025"), href: "https://meli.la/2tH3ksx" },
+  { id: "cam-gadnic-ptz", brand: "Gadnic", category: "camaras", name: "Baby call Gadnic con cámara giratoria y audio bidireccional", price: 118899, oldPrice: 229099, image: mlO("878282-MLA118563421466_102026"), href: "https://meli.la/3463RiZ" },
+  { id: "cam-hd", brand: "Baby call HD", category: "camaras", name: "Baby call inalámbrico HD con visión nocturna y audio bidireccional", price: 144715, oldPrice: 235000, image: mlO("637966-MLA115454475616_082026"), href: "https://meli.la/1cczfqV" },
+];
