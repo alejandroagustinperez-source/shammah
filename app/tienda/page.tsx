@@ -139,7 +139,7 @@ export default function TiendaPage() {
               className="fixed inset-0 bg-black/40 z-30"
               onClick={() => setMenuOpen(false)}
             />
-            <div className="fixed top-0 left-0 right-0 z-40 bg-white rounded-b-2xl shadow-xl max-h-[60vh] overflow-y-auto">
+            <div className="fixed top-0 left-0 right-0 z-40 bg-white rounded-b-2xl shadow-xl max-h-[90vh] overflow-y-auto">
               <div className="flex items-center justify-between px-4 py-3 border-b border-[#f0ecf8]">
                 <span className="font-bold text-[#4a4a4a] text-sm">Categorías</span>
                 <button
@@ -149,14 +149,14 @@ export default function TiendaPage() {
                   ✕
                 </button>
               </div>
-              <div className="py-1">
-                {allCategories.map((cat, i) => (
+              <div className="grid grid-cols-2 gap-2 p-3">
+                {allCategories.map((cat) => (
                   <button
                     key={cat.id}
                     onClick={() => scrollToCategory(cat.id)}
-                    className={`w-full text-left px-4 py-3 flex items-center gap-2 font-semibold ${
-                      activeCategory === cat.id ? "text-[#7b5ea7] font-bold" : "text-[#4a4a4a]"
-                    } ${i < allCategories.length - 1 ? "border-b border-[#f0ecf8]" : ""}`}
+                    className={`text-left px-3 py-3 rounded-xl flex items-center gap-2 font-semibold text-sm ${
+                      activeCategory === cat.id ? "bg-[#f0ecf8] text-[#7b5ea7] font-bold" : "bg-[#faf8fc] text-[#4a4a4a]"
+                    }`}
                   >
                     <span className="flex-shrink-0">{cat.emoji}</span>
                     <span className="truncate">{cat.label}</span>
