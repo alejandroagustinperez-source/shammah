@@ -12,7 +12,6 @@ const links = [
   { href: "/#conjuntos", label: "Conjuntos" },
   { href: "/combo", label: "Armá tu combo" },
   { href: "/tienda", label: "Tienda" },
-  { href: "/recomendados", label: "Pañales" },
   { href: "/#como-comprar", label: "Cómo comprar" },
 ];
 
