@@ -68,3 +68,11 @@ export const cochecitosProductos: AfiliadoProducto[] = [
   { id: "coche-cagliari", brand: "Belluno Baby", category: "cochecitos", name: "Cochecito de paseo Belluno Baby Cagliari TY-508, beige", price: 295992, oldPrice: 369990, image: mlO("824123-MLA99992709387_112025"), href: "https://meli.la/2cPEk8W" },
   { id: "coche-lanin", brand: "Mega Baby", category: "cochecitos", name: "Cochecito travel system 3 en 1 Mega Baby Lanin, negro", price: 365389, oldPrice: 429870, image: mlO("815819-MLA108087261890_032026"), href: "https://meli.la/2hrXUdT" },
 ];
+
+// Biberones (precios verificados el mismo día que `afiliadosPreciosAl`)
+export const biberonesProductos: AfiliadoProducto[] = [
+  { id: "bib-chicco", brand: "Chicco", category: "biberones", name: "Biberón Chicco Natural Feeling 330 ml", price: 29999, image: mlO("629527-MLA99452717442_112025"), href: "https://meli.la/22d1TAe" },
+  { id: "bib-drbrown", brand: "Dr. Brown's", category: "biberones", name: "Biberón anticólicos Dr. Brown's 120 ml", price: 39999, oldPrice: 49999, image: mlO("859447-MLA115629156301_082026"), href: "https://meli.la/2CsyEih" },
+  { id: "bib-twistshake", brand: "Twistshake", category: "biberones", name: "Biberón anticólico Twistshake 11 oz", price: 20900, image: mlO("935090-MLM45195105824_032021"), href: "https://meli.la/2BYE7Q3" },
+  { id: "bib-babelito", brand: "Babelito", category: "biberones", name: "Mamadera boca ancha Babelito 0 a 6 meses, azul animales", price: 22805, oldPrice: 26830, image: mlO("649874-MLA110860409724_052026"), href: "https://meli.la/2ds9fSj" },
+];
