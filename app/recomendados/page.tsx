@@ -32,10 +32,6 @@ export default function RecomendadosPage() {
           </div>
         )}
 
-        <p className="mt-12 text-sm text-[#6f5b66] max-w-2xl">
-          Somos afiliados de Mercado Libre: si comprás desde estos enlaces, podemos recibir una comisión, sin costo extra
-          para vos. El precio y la disponibilidad los define Mercado Libre y pueden cambiar.
-        </p>
       </section>
     </main>
   );
