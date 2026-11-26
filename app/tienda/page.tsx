@@ -3,12 +3,13 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import { products as artisanProducts } from "@/data/products";
+import ListaAfiliados from "@/components/ListaAfiliados";
+import { afiliadosCategorias, afiliadosPreciosAl, afiliadosProductos } from "@/data/afiliados";
 
 interface TiendaCategory {
   id: string;
   label: string;
   emoji: string;
-  href?: string;
 }
 
 const allCategories: TiendaCategory[] = [
@@ -17,7 +18,7 @@ const allCategories: TiendaCategory[] = [
   { id: "babitas", label: "Babitas", emoji: "☁️" },
   { id: "mantas", label: "Mantas", emoji: "🧸" },
   { id: "muneco", label: "Muñecos de tela", emoji: "🪆" },
-  { id: "paniales", label: "Pañales", emoji: "👶", href: "/recomendados" },
+  { id: "paniales", label: "Pañales", emoji: "👶" },
 ];
 
 export default function TiendaPage() {
@@ -25,11 +26,6 @@ export default function TiendaPage() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const scrollToCategory = (id: string) => {
-    const destino = allCategories.find((c) => c.id === id)?.href;
-    if (destino) {
-      window.location.href = destino;
-      return;
-    }
     const el = document.querySelector(`[data-category-id="${id}"]`);
     el?.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
@@ -170,7 +166,7 @@ export default function TiendaPage() {
 
         {/* Content */}
         <main className="flex-1 min-w-0 pb-16">
-          {allCategories.filter((c) => !c.href).map((cat) => {
+          {allCategories.map((cat) => {
             const filtered = artisanProducts.filter((p) => p.category === cat.id);
             return (
               <section
@@ -188,11 +184,15 @@ export default function TiendaPage() {
                   </h2>
                   <div className="flex-1 h-px bg-[#ede0f5]" />
                 </div>
-                <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-                  {filtered.map((p) => (
-                    <ProductCard key={p.id} product={p} />
-                  ))}
-                </div>
+                {cat.id === "paniales" ? (
+                  <ListaAfiliados productos={afiliadosProductos} categorias={afiliadosCategorias} preciosAl={afiliadosPreciosAl} />
+                ) : (
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                    {filtered.map((p) => (
+                      <ProductCard key={p.id} product={p} />
+                    ))}
+                  </div>
+                )}
               </section>
             );
           })}
