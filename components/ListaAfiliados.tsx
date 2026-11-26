@@ -13,10 +13,18 @@ export default function ListaAfiliados({
   productos,
   categorias,
   preciosAl,
+  titulo = "Pañales para cada etapa",
+  bajada = "Elegí el talle y mirá las mejores opciones con el precio de hoy. Envío y garantía de Mercado Libre.",
+  etiquetaTabs = "Elegí el talle",
+  precioPorUnidad = false,
 }: {
   productos: AfiliadoProducto[];
   categorias: Cat[];
   preciosAl: string;
+  titulo?: string;
+  bajada?: string;
+  etiquetaTabs?: string;
+  precioPorUnidad?: boolean;
 }) {
   const usadas = categorias.filter((c) => productos.some((p) => p.category === c.id));
   const [cat, setCat] = useState<string>(usadas[0]?.id ?? "");
@@ -33,10 +41,10 @@ export default function ListaAfiliados({
         <div aria-hidden="true" className="absolute right-16 -bottom-14 w-36 h-36 rounded-full bg-white/50" />
         <p className="relative text-sm font-semibold text-[#c23a68]">Comprás en Mercado Libre</p>
         <h3 className="relative mt-1 font-[family-name:var(--font-playfair)] text-3xl sm:text-4xl tracking-[-0.015em] leading-[1.08] text-[#2b1822]">
-          Pañales para cada etapa
+          {titulo}
         </h3>
         <p className="relative mt-3 max-w-md text-[#6f5b66] text-[16px] leading-relaxed">
-          Elegí el talle y mirá las mejores opciones con el precio de hoy. Envío y garantía de Mercado Libre.
+          {bajada}
         </p>
         <ul className="relative mt-5 flex flex-wrap gap-2 text-[13px] font-semibold text-[#2b1822]">
           {["Precios verificados " + preciosAl, "Envío a todo el país", "Compra protegida"].map((t) => (
@@ -48,8 +56,8 @@ export default function ListaAfiliados({
       </div>
 
       {/* Talles */}
-      <p className="text-sm font-semibold text-[#2b1822] mb-2">Elegí el talle</p>
-      <div className="flex gap-2.5 overflow-x-auto pb-3 -mx-1 px-1" role="tablist" aria-label="Talle">
+      {usadas.length > 1 && <p className="text-sm font-semibold text-[#2b1822] mb-2">{etiquetaTabs}</p>}
+      <div className={`${usadas.length > 1 ? "flex" : "hidden"} gap-2.5 overflow-x-auto pb-3 -mx-1 px-1`} role="tablist" aria-label="Talle">
         {usadas.map((c) => (
           <button
             key={c.id}
@@ -71,7 +79,7 @@ export default function ListaAfiliados({
       <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
         {visibles.map((p) => {
           const desc = p.oldPrice && p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
-          const u = unidades(p.name);
+          const u = precioPorUnidad ? unidades(p.name) : null;
           return (
             <li
               key={p.id}

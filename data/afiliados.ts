@@ -50,3 +50,13 @@ export const afiliadosProductos: AfiliadoProducto[] = [
   { id: "xxxg-pampers", brand: "Pampers", category: "xxxg", name: "Pampers Premium Care Pants XXXG x46", price: 51409, oldPrice: 52999, image: ml("933219-MLA101577639861_122025"), href: "https://meli.la/2ztK6dM" },
   { id: "xxxg-huggies", brand: "Huggies", category: "xxxg", name: "Huggies Natural Care XXXG x48 + toallitas", price: 48499, image: ml("813873-MLA104655904753_012026"), href: "https://meli.la/1JnyTke" },
 ];
+
+// Cunas y practicunas (precios verificados el mismo día que `afiliadosPreciosAl`)
+const mlO = (id: string) => `https://http2.mlstatic.com/D_NQ_NP_${id}-O.webp`;
+
+export const cunasProductos: AfiliadoProducto[] = [
+  { id: "cuna-venecia", brand: "Carestino", category: "cunas", name: "Practicuna Carestino Venecia Beige, completa con bolso", price: 184196, oldPrice: 251999, image: mlO("915741-MLA119875280293_102026"), href: "https://meli.la/2L9JYhR" },
+  { id: "cuna-leo", brand: "Mega Baby", category: "cunas", name: "Practicuna Colecho Mega Baby Leo con cambiador y organizador", price: 171145, oldPrice: 236880, image: mlO("677388-MLA99975525399_112025"), href: "https://meli.la/1p2BbWs" },
+  { id: "cuna-6en1", brand: "Muebles Santa Clara", category: "cunas", name: "Cuna colecho convertible 6 en 1: moisés y escritorio, 100x50", price: 146442, oldPrice: 183225, image: mlO("971839-MLA96556000480_112025"), href: "https://meli.la/1gvV874" },
+  { id: "cuna-modena", brand: "Carestino", category: "cunas", name: "Cuna colecho Carestino Modena Ceniza", price: 180318, oldPrice: 230999, image: mlO("752545-MLA121765843127_112026"), href: "https://meli.la/33x11Up" },
+];

@@ -4,7 +4,7 @@ import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import { products as artisanProducts } from "@/data/products";
 import ListaAfiliados from "@/components/ListaAfiliados";
-import { afiliadosCategorias, afiliadosPreciosAl, afiliadosProductos } from "@/data/afiliados";
+import { afiliadosCategorias, afiliadosPreciosAl, afiliadosProductos, cunasProductos } from "@/data/afiliados";
 
 interface TiendaCategory {
   id: string;
@@ -19,6 +19,7 @@ const allCategories: TiendaCategory[] = [
   { id: "mantas", label: "Mantas", emoji: "🧸" },
   { id: "muneco", label: "Muñecos de tela", emoji: "🪆" },
   { id: "paniales", label: "Pañales", emoji: "👶" },
+  { id: "cunas", label: "Cunas", emoji: "🛏️" },
 ];
 
 export default function TiendaPage() {
@@ -185,7 +186,15 @@ export default function TiendaPage() {
                   <div className="flex-1 h-px bg-[#ede0f5]" />
                 </div>
                 {cat.id === "paniales" ? (
-                  <ListaAfiliados productos={afiliadosProductos} categorias={afiliadosCategorias} preciosAl={afiliadosPreciosAl} />
+                  <ListaAfiliados productos={afiliadosProductos} categorias={afiliadosCategorias} preciosAl={afiliadosPreciosAl} precioPorUnidad />
+                ) : cat.id === "cunas" ? (
+                  <ListaAfiliados
+                    productos={cunasProductos}
+                    categorias={[{ id: "cunas", label: "Cunas", emoji: "" }]}
+                    preciosAl={afiliadosPreciosAl}
+                    titulo="Cunas y practicunas"
+                    bajada="Cuatro opciones muy bien valoradas, con el precio de hoy. Envío y garantía de Mercado Libre."
+                  />
                 ) : (
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
                     {filtered.map((p) => (
