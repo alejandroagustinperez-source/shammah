@@ -8,6 +8,7 @@ interface TiendaCategory {
   id: string;
   label: string;
   emoji: string;
+  href?: string;
 }
 
 const allCategories: TiendaCategory[] = [
@@ -16,6 +17,7 @@ const allCategories: TiendaCategory[] = [
   { id: "babitas", label: "Babitas", emoji: "☁️" },
   { id: "mantas", label: "Mantas", emoji: "🧸" },
   { id: "muneco", label: "Muñecos de tela", emoji: "🪆" },
+  { id: "paniales", label: "Pañales", emoji: "👶", href: "/recomendados" },
 ];
 
 export default function TiendaPage() {
@@ -23,6 +25,11 @@ export default function TiendaPage() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const scrollToCategory = (id: string) => {
+    const destino = allCategories.find((c) => c.id === id)?.href;
+    if (destino) {
+      window.location.href = destino;
+      return;
+    }
     const el = document.querySelector(`[data-category-id="${id}"]`);
     el?.scrollIntoView({ behavior: "smooth" });
     setMenuOpen(false);
@@ -163,7 +170,7 @@ export default function TiendaPage() {
 
         {/* Content */}
         <main className="flex-1 min-w-0 pb-16">
-          {allCategories.map((cat) => {
+          {allCategories.filter((c) => !c.href).map((cat) => {
             const filtered = artisanProducts.filter((p) => p.category === cat.id);
             return (
               <section
