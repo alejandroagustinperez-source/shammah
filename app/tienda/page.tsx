@@ -211,7 +211,7 @@ export default function TiendaPage() {
                     categorias={[{ id: "biberones", label: "Biberones", emoji: "" }]}
                     preciosAl={afiliadosPreciosAl}
                     titulo="Biberones para cada toma"
-                    bajada="Anticólicos y de boca ancha, de marcas conocidas, con el precio de hoy. Envío y garantía de Mercado Libre."
+                    bajada="Tres opciones, anticólicas y de boca ancha, de marcas conocidas, con el precio de hoy. Envío y garantía de Mercado Libre."
                   />
                 ) : (
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
