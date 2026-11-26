@@ -60,3 +60,11 @@ export const cunasProductos: AfiliadoProducto[] = [
   { id: "cuna-6en1", brand: "Muebles Santa Clara", category: "cunas", name: "Cuna colecho convertible 6 en 1: moisés y escritorio, 100x50", price: 146442, oldPrice: 183225, image: mlO("971839-MLA96556000480_112025"), href: "https://meli.la/1gvV874" },
   { id: "cuna-modena", brand: "Carestino", category: "cunas", name: "Cuna colecho Carestino Modena Ceniza", price: 180318, oldPrice: 230999, image: mlO("752545-MLA121765843127_112026"), href: "https://meli.la/33x11Up" },
 ];
+
+// Cochecitos (precios verificados el mismo día que `afiliadosPreciosAl`)
+export const cochecitosProductos: AfiliadoProducto[] = [
+  { id: "coche-paraguita", brand: "Avanti", category: "cochecitos", name: "Cochecito paraguita Avanti para recién nacidos 0+, gris", price: 109249, oldPrice: 169999, image: mlO("841711-MLA99459948630_112025"), href: "https://meli.la/2ULJmjy" },
+  { id: "coche-avanti-ts", brand: "Avanti", category: "cochecitos", name: "Cochecito cuna Travel System Avanti con huevito", price: 249999, oldPrice: 329999, image: mlO("766046-MLA118697393964_102026"), href: "https://meli.la/1bzSLbj" },
+  { id: "coche-cagliari", brand: "Belluno Baby", category: "cochecitos", name: "Cochecito de paseo Belluno Baby Cagliari TY-508, beige", price: 295992, oldPrice: 369990, image: mlO("824123-MLA99992709387_112025"), href: "https://meli.la/2cPEk8W" },
+  { id: "coche-lanin", brand: "Mega Baby", category: "cochecitos", name: "Cochecito travel system 3 en 1 Mega Baby Lanin, negro", price: 365389, oldPrice: 429870, image: mlO("815819-MLA108087261890_032026"), href: "https://meli.la/2hrXUdT" },
+];

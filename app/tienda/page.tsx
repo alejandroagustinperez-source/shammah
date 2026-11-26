@@ -4,7 +4,7 @@ import Link from "next/link";
 import ProductCard from "@/components/ProductCard";
 import { products as artisanProducts } from "@/data/products";
 import ListaAfiliados from "@/components/ListaAfiliados";
-import { afiliadosCategorias, afiliadosPreciosAl, afiliadosProductos, cunasProductos } from "@/data/afiliados";
+import { afiliadosCategorias, afiliadosPreciosAl, afiliadosProductos, cochecitosProductos, cunasProductos } from "@/data/afiliados";
 
 interface TiendaCategory {
   id: string;
@@ -20,6 +20,7 @@ const allCategories: TiendaCategory[] = [
   { id: "muneco", label: "Muñecos de tela", emoji: "🪆" },
   { id: "paniales", label: "Pañales", emoji: "👶" },
   { id: "cunas", label: "Cunas", emoji: "🛏️" },
+  { id: "cochecitos", label: "Cochecitos", emoji: "🍼" },
 ];
 
 export default function TiendaPage() {
@@ -194,6 +195,14 @@ export default function TiendaPage() {
                     preciosAl={afiliadosPreciosAl}
                     titulo="Cunas y practicunas"
                     bajada="Cuatro opciones muy bien valoradas, con el precio de hoy. Envío y garantía de Mercado Libre."
+                  />
+                ) : cat.id === "cochecitos" ? (
+                  <ListaAfiliados
+                    productos={cochecitosProductos}
+                    categorias={[{ id: "cochecitos", label: "Cochecitos", emoji: "" }]}
+                    preciosAl={afiliadosPreciosAl}
+                    titulo="Cochecitos para pasear tranquilos"
+                    bajada="Desde el paraguita liviano hasta el travel system 3 en 1, con el precio de hoy. Envío y garantía de Mercado Libre."
                   />
                 ) : (
                   <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
