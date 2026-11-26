@@ -20,7 +20,7 @@ const allCategories: TiendaCategory[] = [
   { id: "muneco", label: "Muñecos de tela", emoji: "🪆" },
   { id: "paniales", label: "Pañales", emoji: "👶" },
   { id: "cunas", label: "Cunas", emoji: "🛏️" },
-  { id: "cochecitos", label: "Cochecitos", emoji: "🍼" },
+  { id: "cochecitos", label: "Cochecitos", emoji: "🚼" },
 ];
 
 export default function TiendaPage() {
