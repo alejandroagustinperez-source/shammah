@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import ListaAfiliados from "@/components/ListaAfiliados";
 import { afiliadosCategorias, afiliadosPreciosAl, afiliadosProductos } from "@/data/afiliados";
 
@@ -16,16 +15,6 @@ export const metadata: Metadata = {
 export default function RecomendadosPage() {
   return (
     <main className="min-h-screen bg-[#f8f2f1] text-[#2b1822] font-[family-name:var(--font-dmsans)] text-[17px] leading-relaxed">
-      <div className="border-b border-[#bdb4ba]/60 py-3 px-[6vw] flex items-center justify-between">
-        <Link href="/" className="text-sm font-semibold text-[#6f5b66] hover:text-[#c23a68]">
-          ← Volver
-        </Link>
-        <span className="font-[family-name:var(--font-playfair)] text-2xl">Shammah Bebé</span>
-        <a href="https://wa.me/5492664003795" target="_blank" rel="noopener noreferrer" className="text-sm font-semibold text-[#c23a68]">
-          Consultar
-        </a>
-      </div>
-
       <section className="max-w-[1180px] mx-auto px-[6vw] py-10 sm:py-16">
         <h1 className="font-[family-name:var(--font-playfair)] text-4xl sm:text-5xl tracking-[-0.015em] leading-[1.08]">
           Pañales, por talle

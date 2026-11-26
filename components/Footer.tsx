@@ -30,7 +30,7 @@ export default function Footer() {
             <Link href="/combo" className="text-niebla hover:text-white">Armá tu combo</Link>
             <Link href="/tienda" className="text-niebla hover:text-white">Más productos para bebé</Link>
             {afiliadosProductos.length > 0 && (
-              <Link href="/recomendados" className="text-niebla hover:text-white">Recomendados</Link>
+              <Link href="/recomendados" className="text-niebla hover:text-white">Pañales por talle</Link>
             )}
           </div>
           <div className="flex flex-col gap-2 text-[15px]">

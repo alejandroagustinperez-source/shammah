@@ -16,7 +16,7 @@ export default function Categorias() {
         <h2 className="font-titulo font-semibold text-ciruela text-[32px] md:text-[42px] leading-tight">
           Elegí por categoría
         </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-5">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-5">
           {categories.map((cat) => {
             const precios = products.filter((p) => p.category === cat.id).map((p) => p.currentPrice);
             const desde = precios.length ? Math.min(...precios) : null;
@@ -39,6 +39,20 @@ export default function Categorias() {
               </a>
             );
           })}
+          <a href="/recomendados" className="group flex flex-col gap-2.5">
+            <div className="relative aspect-square rounded-3xl overflow-hidden bg-durazno-suave">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://http2.mlstatic.com/D_NQ_NP_2X_909232-MLA99818421729_112025-F.webp"
+                alt=""
+                loading="lazy"
+                className="absolute inset-0 w-full h-full object-contain p-6 transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+              <div aria-hidden="true" className="absolute inset-2.5 rounded-2xl border-2 border-dashed border-lino/90" />
+            </div>
+            <span className="font-titulo text-xl md:text-[22px] font-semibold text-ciruela">Pañales</span>
+            <span className="text-[15px] text-gris-calido -mt-1">Todos los talles, con precio</span>
+          </a>
         </div>
       </div>
     </section>
