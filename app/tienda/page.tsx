@@ -69,50 +69,50 @@ export default function TiendaPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#fdfaf7]">
+    <div className="min-h-screen bg-lino">
       {/* Top bar */}
-      <div className="bg-[#3d2c4e] py-3 px-4 flex items-center justify-between">
-        <Link
-          href="/"
-          className="text-[#c9b8e8] hover:text-white text-xs sm:text-sm font-semibold transition-colors"
-        >
+      <div className="bg-ciruela py-3.5 px-5 flex items-center justify-between">
+        <Link href="/" className="text-niebla hover:text-white text-sm font-bold transition-colors min-h-[44px] flex items-center">
           ← Volver
         </Link>
-        <div className="flex flex-col items-center leading-tight">
-          <div className="flex items-baseline gap-0.5">
-            <span className="font-black text-white tracking-widest text-sm uppercase">Shammah</span>
-            <span className="font-bold text-[#f472b6] text-sm italic">Bebé</span>
-          </div>
-          <span className="text-[#c9b8e8] text-[10px] font-medium tracking-widest uppercase">Tienda</span>
+        <div className="flex items-baseline gap-1.5">
+          <span className="font-titulo font-semibold text-white text-2xl">Shammah</span>
+          <span className="font-titulo font-semibold text-durazno text-base">bebé</span>
         </div>
         <a
           href="https://wa.me/5492664003795"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-[#25D366] text-sm font-bold flex items-center gap-1"
+          className="text-white text-sm font-bold min-h-[44px] flex items-center px-4 rounded-full bg-[#25a05a] hover:bg-[#1f8a4d] transition-colors"
         >
-          <span>💬</span> Consultar
+          WhatsApp
         </a>
       </div>
 
-      <div className="max-w-7xl mx-auto lg:flex lg:gap-6 px-3 sm:px-4">
+      <div className="max-w-6xl mx-auto px-5 pt-10 pb-2">
+        <h1 className="font-titulo font-semibold text-ciruela text-[34px] md:text-5xl leading-tight">La tienda completa</h1>
+        <p className="text-gris-calido text-lg mt-2 max-w-[34em]">
+          Nuestros productos hechos a mano y los recomendados de Mercado Libre, todo para tu bebé.
+        </p>
+      </div>
+
+      <div className="max-w-6xl mx-auto lg:flex lg:gap-8 px-5 pt-6">
         {/* Desktop sidebar */}
         <aside className="hidden lg:block w-56 flex-shrink-0">
           <nav className="sticky top-4 max-h-[calc(100vh-2rem)] overflow-y-auto space-y-0.5 scrollbar-hide">
-            <div className="text-[#3d2c4e] font-black text-xs tracking-widest mb-3 px-2">
-              CATEGORÍAS
+            <div className="font-titulo font-semibold text-ciruela text-lg mb-3 px-2">
+              Categorías
             </div>
             {allCategories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => scrollToCategory(cat.id)}
-                className={`w-full text-left px-3 py-2 rounded-lg text-sm font-semibold transition-all flex items-center gap-2 ${
+                className={`w-full text-left px-4 min-h-[44px] rounded-full text-[15px] font-bold transition-colors flex items-center ${
                   activeCategory === cat.id
-                    ? "bg-[#f0ecf8] text-[#3d2c4e] font-bold"
-                    : "text-[#6b5a7a] hover:text-[#3d2c4e]"
+                    ? "bg-ciruela text-white"
+                    : "text-ciruela hover:bg-niebla"
                 }`}
               >
-                <span className="flex-shrink-0">{cat.emoji}</span>
                 <span className="truncate">{cat.label}</span>
               </button>
             ))}
@@ -120,10 +120,10 @@ export default function TiendaPage() {
         </aside>
 
         {/* Mobile hamburger + drawer */}
-        <div className="lg:hidden sticky top-0 z-20 mb-4 sm:mb-6">
+        <div className="lg:hidden sticky top-16 z-20 mb-4 sm:mb-6">
           <button
             onClick={() => setMenuOpen(true)}
-            className="flex items-center gap-2 px-3 py-2 rounded-lg bg-[#f0ecf8] hover:bg-[#e0d4ec] text-[#7b5ea7] font-semibold text-sm transition-all"
+            className="flex items-center gap-2 px-5 min-h-[44px] rounded-full bg-ciruela text-white font-bold text-[15px] transition-colors"
           >
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="3" y1="6" x2="21" y2="6" />
@@ -141,11 +141,11 @@ export default function TiendaPage() {
               onClick={() => setMenuOpen(false)}
             />
             <div className="fixed top-0 left-0 right-0 z-40 bg-white rounded-b-2xl shadow-xl max-h-[90vh] overflow-y-auto">
-              <div className="flex items-center justify-between px-4 py-3 border-b border-[#f0ecf8]">
-                <span className="font-bold text-[#4a4a4a] text-sm">Categorías</span>
+              <div className="flex items-center justify-between px-4 py-3 border-b border-niebla">
+                <span className="font-titulo font-semibold text-ciruela text-xl">Categorías</span>
                 <button
                   onClick={() => setMenuOpen(false)}
-                  className="w-8 h-8 flex items-center justify-center rounded-full bg-[#f0ecf8] text-[#9b8bb4] hover:bg-[#d4b8e0] hover:text-white transition-all"
+                  className="w-11 h-11 flex items-center justify-center rounded-full bg-niebla text-ciruela"
                 >
                   ✕
                 </button>
@@ -155,11 +155,10 @@ export default function TiendaPage() {
                   <button
                     key={cat.id}
                     onClick={() => scrollToCategory(cat.id)}
-                    className={`text-left px-3 py-3 rounded-xl flex items-center gap-2 font-semibold text-sm ${
-                      activeCategory === cat.id ? "bg-[#f0ecf8] text-[#7b5ea7] font-bold" : "bg-[#faf8fc] text-[#4a4a4a]"
+                    className={`text-left px-4 min-h-[48px] rounded-full flex items-center font-bold text-[15px] ${
+                      activeCategory === cat.id ? "bg-ciruela text-white" : "bg-lino text-ciruela"
                     }`}
                   >
-                    <span className="flex-shrink-0">{cat.emoji}</span>
                     <span className="truncate">{cat.label}</span>
                   </button>
                 ))}
@@ -177,16 +176,13 @@ export default function TiendaPage() {
                 key={cat.id}
                 id={cat.id}
                 data-category-id={cat.id}
-                className="mb-10 sm:mb-14 scroll-mt-24"
+                className="mb-12 sm:mb-16 scroll-mt-32"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <span className="w-8 h-8 flex items-center justify-center bg-[#f5f0ff] rounded-full text-lg">
-                    {cat.emoji}
-                  </span>
-                  <h2 className="font-black text-[#3d2c4e] text-xl">
+                  <h2 className="font-titulo font-semibold text-ciruela text-2xl md:text-[28px]">
                     {cat.label}
                   </h2>
-                  <div className="flex-1 h-px bg-[#ede0f5]" />
+                  <div aria-hidden="true" className="flex-1 border-t-2 border-dashed border-costura" />
                 </div>
                 {cat.id === "paniales" ? (
                   <ListaAfiliados productos={afiliadosProductos} categorias={afiliadosCategorias} preciosAl={afiliadosPreciosAl} precioPorUnidad />
@@ -223,7 +219,7 @@ export default function TiendaPage() {
                     bajada="Baby calls con cámara, visión nocturna y audio bidireccional para mirarlo desde otra habitación, con el precio de hoy. Envío y garantía de Mercado Libre."
                   />
                 ) : (
-                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                  <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4 md:gap-6">
                     {filtered.map((p) => (
                       <ProductCard key={p.id} product={p} />
                     ))}

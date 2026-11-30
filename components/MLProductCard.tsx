@@ -21,43 +21,46 @@ export default function MLProductCard({ product }: { product: MLProduct }) {
   const [imgError, setImgError] = useState(false);
 
   return (
-    <div className="bg-white rounded-2xl border border-[#ede8f5] overflow-hidden flex flex-col transition-all hover:-translate-y-1 hover:border-[#c9b8e8] hover:shadow-lg">
-      <div className="relative h-36 sm:h-40 md:h-48 bg-[#fafafa] overflow-hidden">
+    <div className="elevar bg-white rounded-3xl p-2.5 pb-4 flex flex-col gap-3 h-full shadow-[0_10px_30px_-22px_rgba(59,37,70,0.4)]">
+      <div className="relative aspect-square rounded-2xl bg-lino overflow-hidden">
         {imgError ? (
-          <div className="w-full h-full flex items-center justify-center text-4xl text-[#d4b8e0]">
-            🛒
-          </div>
+          <div className="w-full h-full bg-niebla" />
         ) : (
+          // eslint-disable-next-line @next/next/no-img-element
           <img
             src={product.image}
             alt={product.name}
-            className="w-full h-full object-contain p-2 sm:p-3"
+            className="w-full h-full object-contain p-3"
             onError={() => setImgError(true)}
           />
         )}
-
+        {product.discount && (
+          <span className="absolute top-2.5 left-2.5 bg-frambuesa text-white text-xs font-bold px-2.5 py-1 rounded-full">
+            {product.discount}
+          </span>
+        )}
         {product.badge && (
-          <span className="absolute top-2 right-2 bg-[#3d2c4e] text-white text-[10px] font-bold px-2 py-0.5 rounded-md">
+          <span className="absolute top-2.5 right-2.5 bg-white text-ciruela text-xs font-bold px-2.5 py-1 rounded-full">
             {product.badge}
           </span>
         )}
       </div>
 
-      <div className="p-3 sm:p-4 flex flex-col flex-1 gap-2">
-        <h3 className="font-bold text-[#3d2c4e] text-xs sm:text-sm leading-snug line-clamp-2">
-          {product.name}
-        </h3>
+      <div className="px-2 flex flex-col flex-1 gap-1.5">
+        <h3 className="font-bold text-ciruela text-sm leading-snug line-clamp-2">{product.name}</h3>
+        <span className="font-titulo font-semibold text-ciruela text-2xl">{formatPrice(product.price)}</span>
+        {product.originalPrice && (
+          <span className="text-xs text-gris-calido line-through -mt-1">{formatPrice(product.originalPrice)}</span>
+        )}
+        {product.installments && <span className="text-xs text-gris-calido">{product.installments}</span>}
 
         <a
           href={product.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-auto flex items-center justify-center gap-2 w-full bg-[#3d2c4e] hover:bg-[#5a3d70] text-white font-bold py-2.5 px-3 rounded-xl text-xs sm:text-sm transition-all min-h-[44px]"
+          className="mt-auto pt-1 flex items-center justify-center w-full min-h-[46px] rounded-full bg-[#ffe600] hover:bg-[#f5dc00] text-[#2d3277] font-bold text-sm transition-colors"
         >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-          </svg>
-          ¡Lo quiero!
+          Comprar en Mercado Libre
         </a>
       </div>
     </div>

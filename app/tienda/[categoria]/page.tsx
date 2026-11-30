@@ -25,91 +25,84 @@ export default async function CategoriaPage({
   const relatedCategories = getRandomCategories(categoria, 4);
 
   return (
-    <div className="min-h-screen bg-[#fdfaf7]">
-      <div className="bg-[#3d2c4e] py-3 px-4 flex items-center justify-between">
-        <Link
-          href="/tienda"
-          className="text-[#c9b8e8] hover:text-white text-xs sm:text-sm font-semibold transition-colors"
-        >
+    <div className="min-h-screen bg-lino">
+      <div className="bg-ciruela py-3.5 px-5 flex items-center justify-between">
+        <Link href="/tienda" className="text-niebla hover:text-white text-sm font-bold transition-colors min-h-[44px] flex items-center">
           ← Tienda
         </Link>
-        <div className="flex items-baseline gap-0.5">
-          <span className="font-black text-white tracking-widest text-sm uppercase">Shammah</span>
-          <span className="font-bold text-[#f472b6] text-sm" style={{ fontStyle: "italic" }}>Bebé</span>
+        <div className="flex items-baseline gap-1.5">
+          <span className="font-titulo font-semibold text-white text-2xl">Shammah</span>
+          <span className="font-titulo font-semibold text-durazno text-base">bebé</span>
         </div>
         <a
           href="https://wa.me/5492664003795"
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-1.5 text-[#25D366] hover:text-[#1ebe5d] transition-colors"
+          className="text-white text-sm font-bold min-h-[44px] flex items-center px-4 rounded-full bg-[#25a05a] hover:bg-[#1f8a4d] transition-colors"
         >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
-            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.534 5.857L.057 23.882a.5.5 0 0 0 .61.61l6.025-1.477A11.955 11.955 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.907 0-3.694-.513-5.228-1.407l-.374-.222-3.88.952.972-3.878-.234-.384A9.955 9.955 0 0 1 2 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
-          </svg>
-          <span className="text-xs font-bold">Consultar</span>
+          WhatsApp
         </a>
       </div>
-      <div className="max-w-7xl mx-auto px-3 sm:px-4 py-6 sm:py-8">
-        <nav className="mb-6 text-sm text-[#9b8bb4]">
-          <Link href="/" className="hover:text-[#7b5ea7] transition-colors">
+      <div className="max-w-6xl mx-auto px-5 py-8">
+        <nav className="mb-6 text-[15px] font-bold text-gris-calido">
+          <Link href="/" className="text-frambuesa hover:underline">
             Inicio
           </Link>
           <span className="mx-2">/</span>
-          <Link href="/tienda" className="hover:text-[#7b5ea7] transition-colors">
+          <Link href="/tienda" className="text-frambuesa hover:underline">
             Tienda
           </Link>
           <span className="mx-2">/</span>
-          <span className="text-[#3d2c4e] font-semibold">{info.label}</span>
+          <span className="text-ciruela">{info.label}</span>
         </nav>
 
-        <h1 className="text-2xl sm:text-3xl font-black text-[#3d2c4e] mb-8">
-          {info.emoji} {info.label}
+        <h1 className="font-titulo font-semibold text-ciruela text-4xl md:text-5xl leading-tight mb-8">
+          {info.label}
         </h1>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
           {products.map((product, i) => (
             <MLProductCard key={i} product={product} />
           ))}
         </div>
 
         <section className="mt-12 sm:mt-16">
-          <h2 className="font-bold text-[#3d2c4e] text-lg mb-4">
+          <h2 className="font-titulo font-semibold text-ciruela text-3xl mb-5">
             ¿Por qué comprar en Mercado Libre?
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
-            <div className="bg-white rounded-xl border border-[#ede8f5] p-4 flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-[#f5f0ff] flex items-center justify-center text-lg shrink-0">
-                🚚
+            <div className="bg-white rounded-3xl p-5 flex items-center gap-4 shadow-[0_10px_30px_-22px_rgba(59,37,70,0.4)]">
+              <div className="w-10 h-10 rounded-full bg-niebla flex items-center justify-center shrink-0 text-ciruela">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7zM7 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17 19a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg>
               </div>
               <div>
-                <p className="font-bold text-[#3d2c4e] text-sm">Envío gratis</p>
-                <p className="text-[#9b8bb4] text-xs">En miles de productos a todo el país</p>
+                <p className="font-bold text-ciruela text-[15px]">Envío gratis</p>
+                <p className="text-gris-calido text-sm">En miles de productos a todo el país</p>
               </div>
             </div>
-            <div className="bg-white rounded-xl border border-[#ede8f5] p-4 flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-[#f5f0ff] flex items-center justify-center text-lg shrink-0">
-                💳
+            <div className="bg-white rounded-3xl p-5 flex items-center gap-4 shadow-[0_10px_30px_-22px_rgba(59,37,70,0.4)]">
+              <div className="w-10 h-10 rounded-full bg-niebla flex items-center justify-center shrink-0 text-ciruela">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
               </div>
               <div>
-                <p className="font-bold text-[#3d2c4e] text-sm">Hasta 12 cuotas sin interés</p>
-                <p className="text-[#9b8bb4] text-xs">Con todas las tarjetas de crédito</p>
+                <p className="font-bold text-ciruela text-[15px]">Hasta 12 cuotas sin interés</p>
+                <p className="text-gris-calido text-sm">Con todas las tarjetas de crédito</p>
               </div>
             </div>
-            <div className="bg-white rounded-xl border border-[#ede8f5] p-4 flex items-center gap-4">
-              <div className="w-10 h-10 rounded-full bg-[#f5f0ff] flex items-center justify-center text-lg shrink-0">
-                🛡️
+            <div className="bg-white rounded-3xl p-5 flex items-center gap-4 shadow-[0_10px_30px_-22px_rgba(59,37,70,0.4)]">
+              <div className="w-10 h-10 rounded-full bg-niebla flex items-center justify-center shrink-0 text-ciruela">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5L15.5 10"/></svg>
               </div>
               <div>
-                <p className="font-bold text-[#3d2c4e] text-sm">Compra protegida</p>
-                <p className="text-[#9b8bb4] text-xs">Si no llega, te devolvemos el dinero</p>
+                <p className="font-bold text-ciruela text-[15px]">Compra protegida</p>
+                <p className="text-gris-calido text-sm">Si no llega, te devolvemos el dinero</p>
               </div>
             </div>
           </div>
         </section>
 
         <section className="mt-12 sm:mt-16">
-          <h2 className="text-xl sm:text-2xl font-black text-[#3d2c4e] mb-6">
+          <h2 className="font-titulo font-semibold text-ciruela text-3xl mb-6">
             También te puede interesar
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
@@ -119,11 +112,9 @@ export default async function CategoriaPage({
                 <Link
                   key={id}
                   href={`/tienda/${id}`}
-                  className="bg-white rounded-xl border border-[#ede8f5] overflow-hidden hover:border-[#3d2c4e] hover:-translate-y-1 transition-all group"
+                  className="elevar bg-white rounded-3xl overflow-hidden shadow-[0_10px_30px_-22px_rgba(59,37,70,0.4)]"
                 >
-                  <div className="h-20 bg-[#f5f0ff] flex items-center justify-center text-4xl">
-                    {cat.emoji}
-                  </div>
+                  <div className="h-3 bg-durazno" aria-hidden="true"></div>
                   <div className="p-3">
                     <p className="font-bold text-[#3d2c4e] text-sm">{cat.label}</p>
                     <p className="text-xs text-[#9b8bb4] mt-0.5">Ver productos →</p>
@@ -137,7 +128,7 @@ export default async function CategoriaPage({
         <div className="flex justify-center mt-10 sm:mt-12">
           <Link
             href="/tienda"
-            className="inline-flex items-center justify-center bg-[#3d2c4e] text-white font-bold px-8 py-3 rounded-xl hover:bg-[#5a3d70] transition-all text-sm sm:text-base"
+            className="inline-flex items-center justify-center bg-frambuesa hover:bg-frambuesa-oscuro text-white font-bold px-8 min-h-[54px] rounded-full transition-colors text-[17px]"
           >
             Ver todas las categorías
           </Link>
