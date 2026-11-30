@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { getWhatsAppUrl } from "@/data/products";
 import IconoWhatsApp from "./IconoWhatsApp";
 
-const HIDDEN_ROUTES = ["/tienda", "/combo", "/conjuntos"];
+export const HIDDEN_ROUTES = ["/tienda", "/combo", "/conjuntos"];
 
 const links = [
   { href: "/#productos", label: "Productos" },
