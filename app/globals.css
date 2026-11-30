@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 @theme {
-  --font-nunito: var(--font-nunito), sans-serif;
-  --font-pacifico: var(--font-pacifico), cursive;
+  --font-nunito: "Nunito", sans-serif;
+  --font-pacifico: "Pacifico", cursive;
+  --font-fraunces: "Fraunces", Georgia, serif;
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-dmsans: "DM Sans", sans-serif;
   --color-celeste: #a8d8ea;
   --color-lavanda: #d4b8e0;
   --color-durazno: #ffb6a3;

@@ -1,27 +1,7 @@
 import type { Metadata } from "next";
-import { Nunito, Pacifico, Fraunces } from "next/font/google";
 import Script from "next/script";
 import CategoryNav from "@/components/CategoryNav";
 import "./globals.css";
-
-const nunito = Nunito({
-  subsets: ["latin"],
-  variable: "--font-nunito",
-  weight: ["400", "600", "700", "800"],
-});
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-fraunces",
-  weight: ["500", "600"],
-  style: ["normal", "italic"],
-});
-
-const pacifico = Pacifico({
-  subsets: ["latin"],
-  variable: "--font-pacifico",
-  weight: "400",
-});
 
 export const metadata: Metadata = {
   title: "Shammah Bebé | Ropa y accesorios para bebés",
@@ -49,7 +29,15 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es">
-      <body className={`${nunito.variable} ${pacifico.variable} ${fraunces.variable} font-nunito antialiased`}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap"
+        />
+      </head>
+      <body className="font-nunito antialiased">
         <CategoryNav />
         <div className="pt-16">{children}</div>
         <Script id="microsoft-clarity" strategy="afterInteractive">
