@@ -1,3 +1,5 @@
+import Ticker from "@/components/Ticker";
+import MLDestacados from "@/components/MLDestacados";
 import Hero from "@/components/Hero";
 import Categorias from "@/components/Categorias";
 import HechoAMano from "@/components/HechoAMano";
@@ -10,11 +12,13 @@ import Footer from "@/components/Footer";
 export default function Home() {
   return (
     <main className="min-h-screen bg-lino text-hilo">
+      <Ticker />
       <Hero />
       <Categorias />
       <HechoAMano />
       <ProductGrid />
       <BundleSection />
+      <MLDestacados />
       <ComoComprar />
       <Footer />
       <WhatsAppFloat />

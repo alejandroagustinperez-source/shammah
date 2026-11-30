@@ -13,7 +13,7 @@
   --color-ciruela-claro: #4e3659;
   --color-frambuesa: #a34466;
   --color-frambuesa-oscuro: #8c3756;
-  --color-lino: #fbf5ee;
+  --color-lino: #fbf9ff;
   --color-durazno-suave: #f3e3d6;
   --color-costura: #d9b3a1;
   --color-hilo: #3a3140;
@@ -55,4 +55,25 @@ body {
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+  50% { transform: translateY(-12px) rotate(var(--r, 0deg)); }
+}
+@keyframes cinta { to { transform: translateX(-50%); } }
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes puntada { from { clip-path: inset(0 100% 0 0); } }
+
+.flotar { animation: flotar 6s ease-in-out infinite; }
+.cinta { display: flex; width: max-content; animation: cinta 34s linear infinite; }
+.girar { animation: girar 26s linear infinite; }
+.puntada { animation: puntada 2.6s ease-out 0.4s both; }
+.elevar { transition: transform 0.25s, box-shadow 0.25s; }
+.elevar:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -22px rgba(59, 37, 70, 0.45); }
+
+@media (prefers-reduced-motion: reduce) {
+  .flotar, .cinta, .girar, .puntada { animation: none; }
+  .elevar { transition: none; }
+  .elevar:hover { transform: none; }
 }

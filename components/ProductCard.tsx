@@ -1,6 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Product, getWhatsAppUrl } from "@/data/products";
 import IconoWhatsApp from "./IconoWhatsApp";
 
@@ -34,7 +35,7 @@ export default function ProductCard({ product }: { product: Product }) {
   const whatsappMessage = `Hola Shammah Bebé!\n\nMe encantó este producto y quiero pedirlo:\n\n>> *${product.name}*\nModelo: ${currentModel()}\n\n¿Tienen disponible?${sizeQuestion}`;
 
   return (
-    <article className="flex flex-col gap-3">
+    <article className="elevar flex flex-col gap-3 bg-white rounded-[26px] p-3 shadow-[0_10px_30px_-22px_rgba(59,37,70,0.4)]">
       <div className="relative aspect-[4/5] rounded-[22px] overflow-hidden bg-durazno-suave">
         {hasImage ? (
           <button
@@ -81,7 +82,9 @@ export default function ProductCard({ product }: { product: Product }) {
       )}
 
       <div className="flex flex-col gap-1">
-        <h4 className="font-titulo text-lg md:text-xl font-semibold text-ciruela leading-snug">{product.name}</h4>
+        <h4 className="font-titulo text-lg md:text-xl font-semibold text-ciruela leading-snug">
+          <Link href={`/producto/${product.id}`} className="hover:underline underline-offset-4">{product.name}</Link>
+        </h4>
         <p className="text-sm text-gris-calido leading-relaxed">{product.description}</p>
         {product.category === "baberos" && <p className="text-sm text-gris-calido">Talle: 0 a 12 meses</p>}
       </div>
