@@ -6,8 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "update-prices": "node scripts/update-prices.mjs"
+    "lint": "eslint"
   },
   "dependencies": {
     "next": "16.2.6",

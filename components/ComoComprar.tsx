@@ -17,14 +17,14 @@ export default function ComoComprar() {
   return (
     <section id="como-comprar" className="px-5 py-20 md:py-24 scroll-mt-20">
       <div className="max-w-6xl mx-auto flex flex-col gap-10">
-        <h2 className="font-titulo font-semibold text-ciruela text-[32px] md:text-[42px] leading-tight">Cómo comprar</h2>
-        <ol className="grid gap-9 md:grid-cols-3">
+        <h2 className="font-titulo font-semibold text-ciruela text-center text-[32px] md:text-[42px] leading-tight">Cómo comprar</h2>
+        <ol className="grid gap-6 md:grid-cols-3">
           {pasos.map((p, i) => (
-            <li key={p.titulo} className="flex flex-col gap-2.5 pt-5 border-t-2 border-dashed border-costura">
-              <span aria-hidden="true" className="font-titulo text-5xl leading-none text-frambuesa">
+            <li key={p.titulo} className="flex flex-col items-center text-center gap-3 bg-white rounded-[30px] p-7 shadow-[0_14px_34px_-26px_rgba(74,65,84,0.5)]">
+              <span aria-hidden="true" className={`w-16 h-16 rounded-full flex items-center justify-center font-titulo font-semibold text-3xl text-ciruela ${["bg-rosa", "bg-cielo", "bg-menta"][i]}`}>
                 {i + 1}
               </span>
-              <h3 className="font-titulo text-[23px] font-semibold text-ciruela">{p.titulo}</h3>
+              <h3 className="font-titulo text-[22px] font-semibold text-ciruela">{p.titulo}</h3>
               <p className="text-gris-calido leading-relaxed">{p.texto}</p>
             </li>
           ))}

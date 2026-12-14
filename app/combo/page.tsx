@@ -63,21 +63,21 @@ export default function ComboPage() {
   const selectedCount = Object.values(selected).reduce((a, b) => a + b, 0);
 
   return (
-    <main className="min-h-screen bg-[#fdfaf7]">
+    <main className="min-h-screen bg-lino">
       <div className="max-w-5xl mx-auto px-4 py-8">
         <a
           href="/"
-          className="inline-flex items-center gap-1 text-sm font-semibold text-[#9b8bb4] hover:text-[#7b5ea7] transition-colors mb-4"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-frambuesa hover:text-frambuesa-oscuro transition-colors mb-4"
         >
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="15 18 9 12 15 6" />
           </svg>
           Volver
         </a>
-        <h1 className="font-black text-[#3d2c4e] text-3xl text-center mb-2">
+        <h1 className="font-titulo font-semibold text-ciruela text-3xl text-center mb-2">
           Armá tu combo 🎁
         </h1>
-        <p className="text-center text-[#7a7a7a] text-sm mb-8">
+        <p className="text-center text-gris-calido text-sm mb-8">
           Elegí los productos que quieras y armá tu combo personalizado
         </p>
 
@@ -88,7 +88,7 @@ export default function ComboPage() {
               if (filtered.length === 0) return null;
               return (
                 <div key={cat.id}>
-                  <h2 className="font-black text-[#3d2c4e] text-xl mb-3 flex items-center gap-2">
+                  <h2 className="font-titulo font-semibold text-ciruela text-xl mb-3 flex items-center gap-2">
                     <span>{cat.emoji}</span> {cat.label}
                   </h2>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
@@ -100,11 +100,11 @@ export default function ComboPage() {
                           key={p.id}
                           className={`bg-white rounded-2xl border p-3 text-center transition-all ${
                             qty > 0
-                              ? "border-[#9b8bb4] shadow-md"
-                              : "border-[#f0ecf8] hover:shadow-sm"
+                              ? "border-frambuesa shadow-md"
+                              : "border-rosa hover:shadow-sm"
                           }`}
                         >
-                          <div className="w-full aspect-square bg-[#faf8ff] rounded-xl flex items-center justify-center text-4xl mb-2 overflow-hidden">
+                          <div className="w-full aspect-square bg-durazno-suave rounded-xl flex items-center justify-center text-4xl mb-2 overflow-hidden">
                             {p.images[0] && p.images[0] !== "/images/placeholder.jpg" ? (
                               <img
                                 src={p.images[0]}
@@ -115,26 +115,26 @@ export default function ComboPage() {
                               <span>{cat.emoji}</span>
                             )}
                           </div>
-                          <p className="font-bold text-sm text-[#4a4a4a] mb-1">{p.name}</p>
-                          <p className="text-xs text-[#9a9a9a] mb-1 line-clamp-2">{p.description}</p>
+                          <p className="font-bold text-sm text-hilo mb-1">{p.name}</p>
+                          <p className="text-xs text-gris-calido mb-1 line-clamp-2">{p.description}</p>
                           {p.category === "baberos" && (
-                            <p className="text-[10px] font-semibold text-[#c0614a] mb-1">👶 Talle: 0 a 12 meses</p>
+                            <p className="text-[10px] font-semibold text-frambuesa mb-1">👶 Talle: 0 a 12 meses</p>
                           )}
                           {p.category === "mantas" && (
-                            <p className="text-[10px] font-bold text-[#c0614a] mb-2">🎨 El diseño se elige por WhatsApp</p>
+                            <p className="text-[10px] font-bold text-frambuesa mb-2">🎨 El diseño se elige por WhatsApp</p>
                           )}
-                          <p className="text-sm font-black text-[#3d2c4e] mb-2">
+                          <p className="text-sm font-black text-ciruela mb-2">
                             ${p.currentPrice.toLocaleString("es-AR")}
                           </p>
                           {qty > 0 ? (
                             <div className="flex items-center justify-center gap-2">
                               <button
                                 onClick={() => updateQty(p.id, -1)}
-                                className="w-7 h-7 rounded-full bg-[#f0ecf8] text-[#9b8bb4] font-bold hover:bg-[#d4b8e0] transition-colors"
+                                className="w-7 h-7 rounded-full bg-rosa text-frambuesa font-bold hover:bg-costura transition-colors"
                               >
                                 −
                               </button>
-                              <span className="font-bold text-[#4a4a4a] text-sm min-w-[1rem]">
+                              <span className="font-bold text-hilo text-sm min-w-[1rem]">
                                 {qty}
                               </span>
                               <button
@@ -143,7 +143,7 @@ export default function ComboPage() {
                                 className={`w-7 h-7 rounded-full font-bold transition-colors ${
                                   isMuneco && qty >= 1
                                     ? "bg-gray-100 text-gray-300 cursor-not-allowed"
-                                    : "bg-[#d4b8e0] text-white hover:bg-[#b89ac8]"
+                                    : "bg-frambuesa text-white hover:bg-frambuesa-oscuro"
                                 }`}
                               >
                                 +
@@ -152,7 +152,7 @@ export default function ComboPage() {
                           ) : (
                             <button
                               onClick={() => toggle(p.id)}
-                              className="w-full py-1.5 rounded-full bg-[#f5f0ff] text-[#3d2c4e] hover:bg-[#3d2c4e] hover:text-white font-bold text-xs transition-colors"
+                              className="w-full py-1.5 rounded-full bg-rosa text-ciruela hover:bg-frambuesa hover:text-white font-bold text-xs transition-colors"
                             >
                               + Agregar
                             </button>
@@ -167,11 +167,11 @@ export default function ComboPage() {
           </div>
 
           <div className="lg:w-80">
-            <div className="bg-white rounded-2xl border border-[#ede8f5] p-5 shadow-sm lg:sticky lg:top-24">
-              <h3 className="font-bold text-[#4a4a4a] text-lg mb-1">
+            <div className="bg-white rounded-2xl border border-rosa p-5 shadow-sm lg:sticky lg:top-24">
+              <h3 className="font-bold text-hilo text-lg mb-1">
                 Tu combo 🛒
               </h3>
-              <p className="text-xs text-[#9a9a9a] mb-4">
+              <p className="text-xs text-gris-calido mb-4">
                 {selectedCount > 0
                   ? `${selectedCount} producto${selectedCount !== 1 ? "s" : ""} seleccionado${selectedCount !== 1 ? "s" : ""}`
                   : "No hay productos seleccionados"}
@@ -185,20 +185,20 @@ export default function ComboPage() {
                     return (
                       <div
                         key={id}
-                        className="flex items-center justify-between text-sm py-1 border-b border-[#f0ecf8] last:border-0"
+                        className="flex items-center justify-between text-sm py-1 border-b border-rosa last:border-0"
                       >
                         <div className="flex-1 min-w-0">
-                          <p className="font-semibold text-[#4a4a4a] truncate">
+                          <p className="font-semibold text-hilo truncate">
                             {p.name}
                           </p>
-                          <p className="text-xs text-[#9a9a9a]">
+                          <p className="text-xs text-gris-calido">
                             ${p.currentPrice.toLocaleString("es-AR")} c/u
                           </p>
                         </div>
                         <div className="flex items-center gap-1 ml-2">
                           <button
                             onClick={() => updateQty(p.id, -1)}
-                            className="w-5 h-5 rounded-full bg-[#f0ecf8] text-[#9b8bb4] text-xs font-bold hover:bg-[#d4b8e0]"
+                            className="w-5 h-5 rounded-full bg-rosa text-frambuesa text-xs font-bold hover:bg-costura"
                           >
                             −
                           </button>
@@ -207,7 +207,7 @@ export default function ComboPage() {
                           </span>
                           <button
                             onClick={() => updateQty(p.id, 1)}
-                            className="w-5 h-5 rounded-full bg-[#d4b8e0] text-white text-xs font-bold hover:bg-[#b89ac8]"
+                            className="w-5 h-5 rounded-full bg-frambuesa text-white text-xs font-bold hover:bg-frambuesa-oscuro"
                           >
                             +
                           </button>
@@ -218,9 +218,9 @@ export default function ComboPage() {
                 </div>
               )}
 
-              <div className="flex items-center justify-between mb-4 pt-2 border-t border-[#f0ecf8]">
-                <span className="font-bold text-[#4a4a4a]">Total</span>
-                <span className="text-xl font-black text-[#3d2c4e]">
+              <div className="flex items-center justify-between mb-4 pt-2 border-t border-rosa">
+                <span className="font-bold text-hilo">Total</span>
+                <span className="text-xl font-black text-ciruela">
                   ${total.toLocaleString("es-AR")}
                 </span>
               </div>
@@ -229,7 +229,7 @@ export default function ComboPage() {
                 href={getWhatsAppUrl(whatsappMessage)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex items-center justify-center gap-2 w-full bg-[#3d2c4e] hover:bg-[#5a3d70] text-white font-bold py-3 px-4 rounded-full transition-all hover:scale-105 text-sm ${
+                className={`flex items-center justify-center gap-2 w-full bg-frambuesa hover:bg-frambuesa-oscuro text-white font-bold py-3 px-4 rounded-full transition-all hover:scale-105 text-sm ${
                   selectedCount === 0 ? "opacity-50 pointer-events-none" : ""
                 }`}
               >

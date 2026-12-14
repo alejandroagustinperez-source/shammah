@@ -95,7 +95,7 @@ export default function ProductCard({ product }: { product: Product }) {
           href={getWhatsAppUrl(whatsappMessage)}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full border-2 border-ciruela text-ciruela font-bold text-[15px] hover:bg-ciruela hover:text-lino transition-colors"
+          className="inline-flex items-center gap-1.5 min-h-[44px] px-4 rounded-full bg-frambuesa text-white font-bold text-[15px] hover:bg-frambuesa-oscuro transition-colors"
         >
           <IconoWhatsApp size={16} />
           Pedir

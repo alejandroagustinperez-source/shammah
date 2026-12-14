@@ -5,19 +5,19 @@ import ContenidoPrincipal from "@/components/ContenidoPrincipal";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Shammah Bebé | Ropa y accesorios para bebés",
+  title: "Shammah Bebé | Accesorios para bebé hechos a mano",
   description:
-    "Baberos, babitas, portachupetes, mantas y muñecos de tela artesanales. También cunas, cochecitos, sillas para auto y más productos para tu bebé.",
-  keywords: "ropa bebe, baberos artesanales, accesorios bebe, cunas, cochecito, silla auto bebe, pañales, Argentina",
+    "Baberos, babitas, portachupetes, mantas y muñecos de tela hechos a mano en San Luis, con algodón 100%. Pedidos por WhatsApp y envíos a todo el país.",
+  keywords: "baberos artesanales, babitas, portachupetes, mantas para bebe, muñecos de tela, regalo baby shower, San Luis, Argentina",
   verification: {
     google: "2_1cyfIn1NO2IrNEBWt7kTcss4hZArJnwvE52VI6b-w",
   },
   openGraph: {
-    title: "Shammah Bebé | Todo lo que tu bebé necesita",
-    description: "Productos artesanales y accesorios para bebés con envío a todo el país.",
+    title: "Shammah Bebé | Hecho a mano para tu bebé",
+    description: "Baberos, mantas y muñecos de tela artesanales, con envío a todo el país.",
     url: "https://shammah-bebe.vercel.app",
     siteName: "Shammah Bebé",
-    images: [{ url: "https://shammah-bebe.vercel.app/logo.png" }],
+    images: [{ url: "https://shammah-bebe.vercel.app/images/manta-conejos-blanca.png" }],
     locale: "es_AR",
     type: "website",
   },
@@ -35,7 +35,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
           rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@500;600;700&display=swap"
         />
       </head>
       <body className="font-nunito antialiased">

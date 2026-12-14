@@ -1,5 +1,5 @@
 import { MetadataRoute } from 'next'
-import { afiliadosProductos } from '@/data/afiliados'
+import { products } from '@/data/products'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
@@ -21,15 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
-    ...(afiliadosProductos.length > 0
-      ? [
-          {
-            url: 'https://shammah-bebe.vercel.app/recomendados',
-            lastModified: new Date(),
-            changeFrequency: 'weekly' as const,
-            priority: 0.8,
-          },
-        ]
-      : []),
+    ...products.map((p) => ({
+      url: `https://shammah-bebe.vercel.app/producto/${p.id}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
   ]
 }

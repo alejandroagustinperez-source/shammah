@@ -41,7 +41,7 @@ export default function ProductGrid() {
   const tabs = [{ id: "todo", label: "Todo" }, ...grupos.map((g) => ({ id: g.id, label: g.label }))];
 
   return (
-    <section id="productos" className="px-5 py-16 md:py-24 scroll-mt-20">
+    <section id="productos" className="px-5 pt-6 pb-16 md:pb-24 scroll-mt-20">
       <div className="max-w-6xl mx-auto flex flex-col gap-10">
         <div className="flex flex-wrap items-end justify-between gap-5">
           <h2 className="font-titulo font-semibold text-ciruela text-[32px] md:text-[42px] leading-tight">
@@ -54,8 +54,8 @@ export default function ProductGrid() {
                 type="button"
                 aria-pressed={filtro === t.id}
                 onClick={() => setFiltro(t.id)}
-                className={`min-h-[44px] px-5 rounded-full border-2 border-ciruela font-bold text-[15px] transition-colors ${
-                  filtro === t.id ? "bg-ciruela text-white" : "bg-white text-ciruela hover:bg-niebla"
+                className={`min-h-[44px] px-5 rounded-full border-2 font-bold text-[15px] transition-colors ${
+                  filtro === t.id ? "bg-frambuesa border-frambuesa text-white" : "bg-white border-costura text-ciruela hover:border-frambuesa"
                 }`}
               >
                 {t.label}

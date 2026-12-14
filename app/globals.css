@@ -2,39 +2,51 @@
 
 @theme {
   --font-nunito: "Nunito", sans-serif;
-  --font-pacifico: "Pacifico", cursive;
-  --font-fraunces: "Fraunces", Georgia, serif;
-  --font-playfair: "Playfair Display", Georgia, serif;
-  --font-dmsans: "DM Sans", sans-serif;
-  --color-celeste: #a8d8ea;
-  --color-lavanda: #d4b8e0;
-  --color-durazno: #ffb6a3;
-  --color-amarillo: #ffeaa7;
-  --color-crema: #fdfaf7;
-  --color-texto: #4a4a4a;
-  --color-ciruela: #3b2546;
-  --color-ciruela-claro: #4e3659;
-  --color-frambuesa: #a34466;
-  --color-frambuesa-oscuro: #8c3756;
-  --color-lino: #fbf9ff;
-  --color-durazno-suave: #f3e3d6;
-  --color-costura: #d9b3a1;
-  --color-hilo: #3a3140;
-  --color-gris-calido: #5a4e60;
-  --color-niebla: #e6d9ea;
+  --color-ciruela: #4a4154;
+  --color-ciruela-claro: #665b72;
+  --color-frambuesa: #b8476c;
+  --color-frambuesa-oscuro: #9d3759;
+  --color-lino: #fffaf6;
+  --color-durazno-suave: #fdeee7;
+  --color-durazno: #ffc9b5;
+  --color-costura: #f2c6d0;
+  --color-hilo: #443d4c;
+  --color-gris-calido: #6a6172;
+  --color-niebla: #f4ebf6;
+  --color-rosa: #fce3ea;
+  --color-cielo: #e1f1f9;
+  --color-menta: #e2f4ea;
+  --color-miel: #fff2cc;
+  --color-lila: #ede5f7;
 }
 
 body {
   font-family: var(--font-nunito), sans-serif;
-  color: var(--color-texto);
-}
-
-.font-display {
-  font-family: var(--font-pacifico), cursive;
+  color: var(--color-hilo);
+  background: var(--color-lino);
 }
 
 .font-titulo {
-  font-family: var(--font-fraunces), Georgia, serif;
+  font-family: "Fredoka", "Nunito", sans-serif;
+  letter-spacing: -0.005em;
+}
+
+/* Fondo de lunares suaves y borde de nube para las secciones */
+.lunares {
+  background-image: radial-gradient(rgba(184, 71, 108, 0.09) 2.5px, transparent 3px), radial-gradient(rgba(90, 160, 200, 0.1) 2.5px, transparent 3px);
+  background-size: 46px 46px;
+  background-position: 0 0, 23px 23px;
+}
+.nubes { position: relative; }
+.nubes::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -17px;
+  height: 18px;
+  background: radial-gradient(circle at 20px 22px, var(--nube) 21px, transparent 22px) repeat-x;
+  background-size: 34px 18px;
 }
 
 .price-original {

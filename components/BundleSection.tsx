@@ -3,7 +3,7 @@ import { bundles, getWhatsAppUrl } from "@/data/products";
 
 export default function BundleSection() {
   return (
-    <section id="conjuntos" className="bg-durazno-suave px-5 py-20 md:py-24 scroll-mt-20">
+    <section id="conjuntos" className="nubes lunares bg-durazno-suave px-5 py-20 md:py-24 scroll-mt-20" style={{ ["--nube" as string]: "#fdeee7" }}>
       <div className="max-w-6xl mx-auto flex flex-col gap-9">
         <div className="flex flex-col gap-2">
           <h2 className="font-titulo font-semibold text-ciruela text-[32px] md:text-[42px] leading-tight">
@@ -16,7 +16,7 @@ export default function BundleSection() {
           {bundles.map((bundle) => (
             <div
               key={bundle.id}
-              className="bg-lino rounded-[28px] p-7 md:p-8 border-2 border-dashed border-costura flex flex-col gap-4"
+              className="bg-white rounded-[32px] p-7 md:p-8 border-2 border-dashed border-costura flex flex-col gap-4"
             >
               <h3 className="font-titulo text-[26px] font-semibold text-ciruela">{bundle.name}</h3>
               <p className="text-gris-calido">{bundle.description}</p>
@@ -31,7 +31,7 @@ export default function BundleSection() {
                   href={getWhatsAppUrl(`Hola Shammah Bebé! Me interesa el ${bundle.name}.`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center min-h-[50px] px-6 rounded-full bg-ciruela text-lino font-bold hover:bg-ciruela-claro transition-colors"
+                  className="inline-flex items-center min-h-[50px] px-6 rounded-full bg-frambuesa text-white font-bold hover:bg-frambuesa-oscuro transition-colors"
                 >
                   Pedir este conjunto
                 </a>
@@ -40,10 +40,10 @@ export default function BundleSection() {
           ))}
         </div>
 
-        <div className="bg-ciruela text-lino rounded-[28px] p-7 md:p-8 flex flex-wrap items-center justify-between gap-5">
+        <div className="bg-cielo text-ciruela rounded-[32px] p-7 md:p-8 flex flex-wrap items-center justify-between gap-5">
           <div className="flex-[1_1_340px] min-w-0 flex flex-col gap-1.5">
             <h3 className="font-titulo text-[26px] font-semibold">Armá tu propio combo</h3>
-            <p className="text-niebla">
+            <p className="text-gris-calido">
               Elegí los productos y las cantidades, mirá el total al instante y mandanos el pedido por WhatsApp.
             </p>
           </div>

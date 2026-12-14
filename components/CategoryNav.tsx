@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { getWhatsAppUrl } from "@/data/products";
 import IconoWhatsApp from "./IconoWhatsApp";
+import Logo from "./Logo";
 
 export const HIDDEN_ROUTES = ["/tienda", "/combo", "/conjuntos"];
 
@@ -11,15 +12,14 @@ const links = [
   { href: "/#productos", label: "Productos" },
   { href: "/#conjuntos", label: "Conjuntos" },
   { href: "/combo", label: "Armá tu combo" },
-  { href: "/tienda", label: "Tienda" },
+  { href: "/tienda", label: "Catálogo" },
   { href: "/#como-comprar", label: "Cómo comprar" },
 ];
 
 function Marca() {
   return (
-    <Link href="/" className="flex flex-col leading-none">
-      <span className="font-titulo text-[24px] font-semibold text-ciruela">Shammah</span>
-      <span className="font-titulo italic text-[15px] text-frambuesa -mt-0.5">bebé</span>
+    <Link href="/" className="flex items-center" aria-label="Shammah Bebé, inicio">
+      <Logo alto={60} />
     </Link>
   );
 }
@@ -50,8 +50,8 @@ export default function CategoryNav() {
 
   return (
     <>
-    <header className="fixed top-0 left-0 right-0 z-50 bg-lino/95 backdrop-blur border-b-2 border-dashed border-[#e4c9b8]">
-      <nav aria-label="Principal" className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between gap-4">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur border-b border-rosa shadow-[0_6px_24px_-20px_rgba(74,65,84,0.45)]">
+      <nav aria-label="Principal" className="max-w-6xl mx-auto px-5 h-[68px] flex items-center justify-between gap-4">
         <Marca />
 
         <div className="hidden lg:flex items-center gap-7 font-semibold text-[15px]">
@@ -64,7 +64,7 @@ export default function CategoryNav() {
             href={whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-ciruela text-lino hover:bg-ciruela-claro transition-colors"
+            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-full bg-frambuesa text-white hover:bg-frambuesa-oscuro transition-colors"
           >
             <IconoWhatsApp />
             WhatsApp

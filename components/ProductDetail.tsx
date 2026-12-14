@@ -14,7 +14,7 @@ export default function ProductDetail({ product, relacionados }: { product: Prod
   const [i, setI] = useState(0);
   const [cantidad, setCantidad] = useState(1);
   const tieneFotos = product.images.length > 0 && product.images[0] !== "/images/placeholder.jpg";
-  const variante = tieneFotos ? modelo(product.images[i]) : "";
+  const variante = product.images.length > 1 ? modelo(product.images[i]) : "";
   const sufijoModelo = variante ? `\nModelo: ${variante}` : "";
   const mensaje = `Hola Shammah Bebé!\n\nQuiero pedir:\n>> *${product.name}*${sufijoModelo}\nCantidad: ${cantidad}\n\n¿Tienen disponible?`;
 
