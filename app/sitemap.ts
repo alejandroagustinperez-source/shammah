@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.7,
     },
+    { url: 'https://shammah-bebe.vercel.app/privacidad', lastModified: new Date('2026-12-14'), changeFrequency: 'yearly', priority: 0.2 },
     ...products.map((p) => ({
       url: `https://shammah-bebe.vercel.app/producto/${p.id}`,
       lastModified: new Date(),

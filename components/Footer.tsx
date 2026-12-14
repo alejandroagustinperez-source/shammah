@@ -35,7 +35,10 @@ export default function Footer() {
           </div>
         </div>
         <div className="flex flex-wrap justify-between gap-3 text-sm text-gris-calido border-t border-ciruela/15 pt-6">
-          <p>&copy; {new Date().getFullYear()} Shammah Bebé.</p>
+          <p>
+            &copy; {new Date().getFullYear()} Shammah Bebé.{" · "}
+            <Link href="/privacidad" className="text-gris-calido hover:text-frambuesa underline underline-offset-2">Privacidad</Link>
+          </p>
           <p>
             Sitio hecho por{" "}
             <a
